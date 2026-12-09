@@ -289,8 +289,6 @@ package OOPS;
 //     }
 // }
 
-
-
 //11. Create a rectangle class with private fields for length & width. 
 // Provide public methods to acceess & modify these fields, & calculate the area.
 // In the main method, create a rectangle object as rec1, set the length 5.0 & 3.0 & display the initial rectangle details.
@@ -330,3 +328,85 @@ package OOPS;
 //         return length * width;
 //     }
 // }
+
+// 12. Create a student class with private fields for roll number, name & age. 
+// Create public getter methods fields & create public setter methods for name & age. 
+// In the main() method, create a student object,set the values using setter methods & display the initial Students. 
+
+// public class Static {
+//     public static void main(String[] args) {
+//         Student student = new Student();
+//         student.setRollNumber(101);
+//         student.setName("John Doe");
+//         student.setAge(20);
+
+//         System.out.println("Student Roll Number: " + student.getRollNumber());
+//         System.out.println("Student Name: " + student.getName());
+//         System.out.println("Student Age: " + student.getAge());
+//     }
+// }
+
+// class Student {
+//     private int rollNumber;
+//     private String name;
+//     private int age;
+
+//     public int getRollNumber() {
+//         return rollNumber;
+//     }
+
+//     public String getName() {
+//         return name;
+//     }
+
+//     public int getAge() {
+//         return age;
+//     }
+
+//     public void setRollNumber(int rollN) {
+//         rollNumber = rollN;
+//     }
+
+//     public void setName(String n) {
+//         name = n;
+//     }
+
+//     public void setAge(int a) {
+//         if (a >= 0) {
+//             age = a;
+//         } else {
+//             System.out.println("Age cannot be negative.");
+//         }
+//     }
+// }
+
+
+// 12. Create a class called "Temperature" that has a private field for temperature in Celsius.
+// Provide public getter & setter methods for this field. 
+// The class should also have a method to convert the temperature to Fahrenheit.
+// In the main() method, create a Temperature object, set the temperature in Celsius, and display both Celsius & Fahrenheit values.
+// 
+class Temperature {
+    private double celcius;
+
+    public double getCelcius() {
+        return celcius;
+    }
+
+    public void setCelcius(double cel) {
+        celcius = cel;
+    }
+
+    public double getFahrenheit() {
+        return (celcius * 9 / 5) + 32;
+    }
+}
+public class Static {
+    public static void main(String[] args) {
+        Temperature temp1 = new Temperature();
+        temp1.setCelcius(25.0);
+        System.out.println("Initial Temperature: ");
+        System.out.println("Celcius: " + temp1.getCelcius() + " C");
+        System.out.println("Fahrenheit: " + temp1.getFahrenheit() + " F");
+    }
+}
