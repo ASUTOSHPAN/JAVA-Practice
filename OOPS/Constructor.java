@@ -151,39 +151,113 @@ package OOPS;
 // I the main() method, create 3 notification objects using the different constructors and call the displayNotification() 
 // method for each object to print their information.
 
-class Notification {
-    String message;
-    int repeatCount;
-    boolean hasCustomMessage;
-    public Notification() {
-        message = "No new notifications";
-        repeatCount = 0;
-        hasCustomMessage = false;
+// class Notification {
+//     String message;
+//     int repeatCount;
+//     boolean hasCustomMessage;
+//     public Notification() {
+//         message = "No new notifications";
+//         repeatCount = 0;
+//         hasCustomMessage = false;
+//     }
+//     public Notification(String message) {
+//         this.message = message;
+//         repeatCount = 0;
+//         hasCustomMessage = true;
+//     }
+//     public Notification(String message, int repeatCount) {
+//         this.message = message;
+//         this.repeatCount = repeatCount;
+//         hasCustomMessage = true;
+//     }
+//     public void displayNotification() {
+//         System.out.println("Notification: " + message);
+//         if(repeatCount > 0) {
+//             System.out.println("Repeat Count: " + repeatCount);
+//         }
+//     }
+// }
+// public class Constructor{
+//     public static void main(String[] args) {
+//         Notification notification1 = new Notification();
+//         notification1.displayNotification();
+//         Notification notification2 = new Notification("Meeting at 10 AM.");
+//         notification2.displayNotification();
+//          Notification notification3 = new Notification("Submit report.", 2);
+//         notification3.displayNotification();
+//     }
+// }
+
+// 5. Create a class named "Event", declare 3 instance variables: eventName(String), participants(int), hasCustomName(boolean).
+// These variables will store the event's name, number of participants & whether the event has a custom name.
+// Create a default constructor that initializes the eventName to "General Assembly", participants to 50, and hasCustomName to false.
+// Create a constructor with one String parameter that initializes the eventName to the passed string, participants to 50, and hasCustomName to true. 
+// Create a constructor with two parameters (String eventName, int participants) that initializes the eventName to the passed string, 
+// participants to the passed integer, and hasCustomName to true. 
+// Create a method displayEventDetails() that prints the event's name and number of participants. 
+// In the main() method, create three Event objects using the different constructors and call the displayEventDetails() method 
+// for each object to print their information.
+// class Event{
+//     String eventName;
+//     int participants;
+//     boolean hasCustomName;
+//     public Event() {
+//         eventName = "General Assembly";
+//         participants = 50;
+//         hasCustomName = false;
+//     }
+//     public Event(String eventName) {
+//         this.eventName = eventName;
+//         participants = 50;
+//         hasCustomName = true;
+//     }
+//     public Event(String eventName, int participants) {
+//         this.eventName = eventName;
+//         this.participants = participants;
+//         hasCustomName = true;
+//     }
+//     public void displayEventDetails() {
+//         System.out.println("Event: " + eventName);
+//         System.out.println("Participants: " + participants);
+//         System.out.println("......................");
+//     }
+// }
+// public class Constructor {
+//     public static void main(String[] args) {
+//         Event event1 = new Event();
+//         event1.displayEventDetails();
+//         Event event2 = new Event("Birthday", 30);
+//         event2.displayEventDetails();
+//         Event event3 = new Event("Meeting");
+//         event3.displayEventDetails();
+//     }
+// }
+
+
+//Copy Constructor:
+// Create a class Book, declare two instance variables: title(String), pages(int). These variables will store the book's title and number of pages.
+// Create a constructor with two parameters (String title, int pages) that initializes the title and pages instance variables.
+//  Create a copy constructor that takes another Book object as a parameter and initializes the title and pages instance
+class Book {
+    String title;
+    int pages;
+    public Book(String title, int pages) {
+        this.title = title;
+        this.pages = pages;
     }
-    public Notification(String message) {
-        this.message = message;
-        repeatCount = 0;
-        hasCustomMessage = true;
+    public Book(Book b) {
+        this.title = b.title;
+        this.pages = b.pages;
     }
-    public Notification(String message, int repeatCount) {
-        this.message = message;
-        this.repeatCount = repeatCount;
-        hasCustomMessage = true;
-    }
-    public void displayNotification() {
-        System.out.println("Notification: " + message);
-        if(repeatCount > 0) {
-            System.out.println("Repeat Count: " + repeatCount);
-        }
+    public void display() {
+        System.out.println("Book Title: " + title + ", " + "& pages: " + pages);
     }
 }
-public class Constructor{
+public class Constructor {
     public static void main(String[] args) {
-        Notification notification1 = new Notification();
-        notification1.displayNotification();
-        Notification notification2 = new Notification("Meeting at 10 AM.");
-        notification2.displayNotification();
-         Notification notification3 = new Notification("Submit report.", 2);
-        notification3.displayNotification();
+        Book b1 = new Book("full tack", 300);
+        b1.display();
+        Book b2 = new Book(b1);
+        b2.display();
     }
-}
+}           
